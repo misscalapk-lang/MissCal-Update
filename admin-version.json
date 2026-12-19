@@ -1,10 +1,10 @@
 {
   "packageName": "com.mchat.adminmisscal",
-  "versionCode": 7,
-  "versionName": "1.0.6",
-  "apkUrl": "https://github.com/misscalapk-lang/MissCal-Update/releases/download/admin-v1.0.6/Admin-MissCal-release.apk",
-  "sha256": "2d2d55468b7f15494182ec182943e35232a4d9d129e9e1fd33d21f09844bb383",
-  "releaseNotesUrl": "https://github.com/misscalapk-lang/MissCal-Update/releases/tag/admin-v1.0.6",
+  "versionCode": 8,
+  "versionName": "1.0.7",
+  "apkUrl": "https://github.com/misscalapk-lang/MissCal-Update/releases/download/admin-v1.0.7/Admin-MissCal-release.apk",
+  "sha256": "211a1ec56dab6a723dfbad2824af19f715837a99e774987dde61fb5cddce99e0",
+  "releaseNotesUrl": "https://github.com/misscalapk-lang/MissCal-Update/releases/tag/admin-v1.0.7",
   "minimumSupportedVersionCode": 1,
   "status": "published"
 }
