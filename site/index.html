@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#176b45">
-<meta name="description" content="Situs resmi unduhan aplikasi MissCal dan Admin MissCal.">
+<meta name="description" content="Situs resmi unduhan aplikasi MissCal.">
 <title>MissCal — Unduh Aplikasi</title>
 <style>
 :root{color-scheme:light;--green:#176b45;--deep:#104d34;--mint:#e9f5ed;--ink:#183329;--muted:#64756c;--line:#dce8df}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#f2f8f3 0,#fff 430px);color:var(--ink)}
 header{padding:22px 18px;text-align:center}.brand{font-weight:850;font-size:30px;letter-spacing:-1.2px;color:var(--green)}.tag{color:var(--muted);font-size:14px;margin-top:5px}
 main{width:min(760px,calc(100% - 30px));margin:16px auto 56px}.intro{text-align:center;margin:25px 0 28px}.intro h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:0 0 10px}.intro p{color:var(--muted);line-height:1.6;margin:0 auto;max-width:560px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 12px 35px #173c2510;display:flex;flex-direction:column;min-height:270px}
+.cards{display:grid;grid-template-columns:minmax(0,520px);justify-content:center;gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 12px 35px #173c2510;display:flex;flex-direction:column;min-height:270px}
 .icon{width:48px;height:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:25px;font-weight:800}.card h2{font-size:21px;margin:17px 0 5px}.desc{color:var(--muted);font-size:14px;line-height:1.55;min-height:44px}.version{font-size:12px;color:var(--muted);margin:13px 0 17px}.download{display:block;text-align:center;text-decoration:none;background:var(--green);color:white;font-weight:750;padding:13px 16px;border-radius:13px;margin-top:auto}.download:hover{background:var(--deep)}.download:focus-visible{outline:3px solid #93c8a8;outline-offset:3px}
 .note{margin:22px 0 0;padding:17px 19px;border-radius:16px;background:#f6f9f6;border:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}.note strong{color:var(--ink)}.steps{margin-top:30px}.steps h2{font-size:19px}.steps ol{padding-left:21px;color:var(--muted);line-height:1.8;font-size:14px}footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 18px 30px}
 @media(max-width:600px){.cards{grid-template-columns:1fr}.card{min-height:245px}.intro{margin-top:16px}}
@@ -20,17 +20,12 @@ main{width:min(760px,calc(100% - 30px));margin:16px auto 56px}.intro{text-align:
 <body>
 <header><div class="brand">MissCal</div><div class="tag">Situs Unduhan Resmi</div></header>
 <main>
-<section class="intro"><h1>Aplikasi MissCal</h1><p>Unduh aplikasi MissCal dan Admin MissCal melalui halaman ini. Gunakan versi terbaru yang tersedia.</p></section>
+<section class="intro"><h1>Aplikasi MissCal</h1><p>Unduh aplikasi MissCal melalui halaman ini. Gunakan versi terbaru yang tersedia.</p></section>
 <section class="cards" aria-label="Pilihan unduhan">
 <article class="card">
 <div class="icon" aria-hidden="true">M</div><h2>MissCal</h2><div class="desc">Asisten pencatatan makanan dan informasi nutrisi.</div>
 <div class="version" id="misscal-version">Versi 1.0.149</div>
 <a class="download" id="misscal-download" href="https://github.com/misscalapk-lang/MissCal-Update/releases/download/v1.0.149/MissCal-release.apk">Unduh MissCal</a>
-</article>
-<article class="card">
-<div class="icon" aria-hidden="true">A</div><h2>Admin MissCal</h2><div class="desc">Aplikasi pengelolaan anggota VIP, pembayaran, referral, dan pencairan.</div>
-<div class="version" id="admin-version">Versi 1.0.22</div>
-<a class="download" id="admin-download" href="https://github.com/misscalapk-lang/MissCal-Update/releases/download/admin-v1.0.22/Admin-MissCal-release.apk">Unduh Admin MissCal</a>
 </article>
 </section>
 <div class="note"><strong>Catatan keamanan:</strong> File yang diunduh adalah APK Android. Saat memasang, Android mungkin meminta izin untuk memasang aplikasi dari sumber ini. Pastikan Anda hanya memasang file dari situs resmi ini.</div>
@@ -43,10 +38,10 @@ const base='https://raw.githubusercontent.com/misscalapk-lang/MissCal-Update/mai
 async function loadVersion(file,versionId,linkId,makeUrl){
  try{const response=await fetch(base+file,{cache:'no-store'});if(!response.ok)throw new Error('metadata');const data=await response.json();if(data.status!=='published'||!data.versionName)return;
  document.getElementById(versionId).textContent='Versi '+data.versionName;
- const link=document.getElementById(linkId);link.href=makeUrl(data);link.setAttribute('aria-label','Unduh '+(file==='version.json'?'MissCal':'Admin MissCal')+' versi '+data.versionName);
+ const link=document.getElementById(linkId);link.href=makeUrl(data);link.setAttribute('aria-label','Unduh MissCal versi '+data.versionName);
  }catch(error){/* Tautan versi terakhir tetap tersedia jika metadata gagal dimuat. */}
 }
 loadVersion('version.json','misscal-version','misscal-download',d=>'https://github.com/misscalapk-lang/MissCal-Update/releases/download/v'+encodeURIComponent(d.versionName)+'/MissCal-release.apk');
-loadVersion('admin-version.json','admin-version','admin-download',d=>d.apkUrl||'https://github.com/misscalapk-lang/MissCal-Update/releases/download/admin-v'+encodeURIComponent(d.versionName)+'/Admin-MissCal-release.apk');
+
 </script>
 </body></html>
